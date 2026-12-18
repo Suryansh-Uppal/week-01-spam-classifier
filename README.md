@@ -3,7 +3,7 @@
 Classifies SMS messages as **spam** or **not spam** using TF-IDF features and scikit-learn,
 with an interactive Streamlit demo and an adjustable spam threshold.
 
-![demo](App_screenshot.png)
+![demo](App_Screenshot.png)
 
 ## Dataset
 [SMS Spam Collection (UCI)](https://archive.ics.uci.edu/dataset/228/sms+spam+collection):
