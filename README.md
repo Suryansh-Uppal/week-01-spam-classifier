@@ -33,6 +33,24 @@ with an interactive Streamlit demo and an adjustable spam threshold.
 Both models flagged **zero** real messages as spam, but missed about 22% of spam.
 Accuracy is 97%, which hides the weaker spam recall, so F1 for spam is the main metric.
 
+## What the model learned
+Top 15 words pushing a message towards **spam** (Naive Bayes, log P(word|spam) − log P(word|ham)):
+
+| Rank | Word | Score | | Rank | Word | Score |
+|---|---|---|---|---|---|---|
+| 1 | claim | 3.44 | | 9 | 1000 | 2.69 |
+| 2 | prize | 3.24 | | 10 | cs | 2.69 |
+| 3 | 150p | 2.97 | | 11 | 500 | 2.66 |
+| 4 | www | 2.94 | | 12 | landline | 2.57 |
+| 5 | uk | 2.84 | | 13 | 16 | 2.57 |
+| 6 | tone | 2.81 | | 14 | service | 2.55 |
+| 7 | 18 | 2.77 | | 15 | ringtone | 2.52 |
+| 8 | guaranteed | 2.74 | | | | |
+
+"claim" is about **31× more likely** in spam than in ham (e^3.44). The list is dominated by
+2011 UK premium-SMS patterns: prize scams, paid services ("150p"), ringtones and age disclaimers.
+This is why modern phishing spam ("account", "verify", "link") is harder for the model.
+
 ## Testing the demo
 | Message | Spam probability | Result (threshold 0.5) |
 |---|---|---|
@@ -74,5 +92,6 @@ streamlit run app.py
 - Add bigrams (`ngram_range=(1, 2)`) and `class_weight="balanced"` to improve spam recall
 - Train on more recent spam/phishing data to fix the domain-shift problem
 - Tune hyperparameters with cross-validation on the training set only
+- ✅ Done: inspected the top spam words (see "What the model learned")
 
 *Week 1 of my 12-week hands-on AI project series (#84DaysOfAI).*
